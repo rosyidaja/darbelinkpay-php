@@ -1,0 +1,32 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "risnadar/darbelinkpay-php",
+    "description": "PHP client SDK for DarbelinkPay payment gateway",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["darbelinkpay", "payment", "gateway", "bni", "sdk"],
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.0",
+        "psr/log": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Risnadar\\DarbelinkPay\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Risnadar\\DarbelinkPay\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
