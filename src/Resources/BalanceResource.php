@@ -18,9 +18,12 @@ class BalanceResource
         private readonly string $accessToken,
     ) {}
 
-    public function inquiry(string $accountNumber, string $bankProduct = 'snap'): array
+    public function inquiry(string $accountNo, string $partnerReferenceNo = ''): array
     {
-        $body    = ['account_number' => $accountNumber, 'bank_product' => $bankProduct];
+        $body = array_filter([
+            'account_no'           => $accountNo,
+            'partner_reference_no' => $partnerReferenceNo ?: null,
+        ]);
         $headers = $this->buildHeaders('POST', self::PATH, $body);
 
         return $this->http->post(self::PATH, $headers, $body);

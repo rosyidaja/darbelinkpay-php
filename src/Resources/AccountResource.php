@@ -18,12 +18,17 @@ class AccountResource
         private readonly string $accessToken,
     ) {}
 
-    public function inquiry(string $accountNumber, string $bankCode = '', string $bankProduct = 'snap'): array
-    {
+    public function inquiry(
+        string $accountNo,
+        string $type = 'internal',
+        string $bankCode = '',
+        string $partnerReferenceNo = '',
+    ): array {
         $body = array_filter([
-            'account_number' => $accountNumber,
-            'bank_code'      => $bankCode,
-            'bank_product'   => $bankProduct,
+            'account_no'           => $accountNo,
+            'type'                 => $type,
+            'bank_code'            => $bankCode ?: null,
+            'partner_reference_no' => $partnerReferenceNo ?: null,
         ]);
 
         $headers = $this->buildHeaders('POST', self::PATH, $body);

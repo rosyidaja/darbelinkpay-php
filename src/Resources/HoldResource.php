@@ -19,12 +19,12 @@ class HoldResource
         private readonly string $accessToken,
     ) {}
 
-    public function hold(string $partnerReferenceNo, int $amount, string $accountNumber): array
+    public function hold(string $partnerReferenceNo, int $amount, string $accountNo): array
     {
         $body = [
             'partner_reference_no' => $partnerReferenceNo,
             'amount'               => $amount,
-            'account_number'       => $accountNumber,
+            'account_no'           => $accountNo,
         ];
 
         $path    = self::BASE . '/amount';
@@ -33,16 +33,24 @@ class HoldResource
         return $this->http->post($path, $headers, $body);
     }
 
-    public function release(string $partnerReferenceNo, string $holdReferenceNo = ''): array
-    {
+    public function release(
+        string $partnerReferenceNo,
+        string $bankReference,
+        string $holdTransactionDate,
+        int    $amount,
+        string $accountNo,
+    ): array {
         if (empty($partnerReferenceNo)) {
             throw new DarbelinkPayException('Missing required parameter: partner_reference_no');
         }
 
-        $body = array_filter([
-            'partner_reference_no' => $partnerReferenceNo,
-            'hold_reference_no'    => $holdReferenceNo,
-        ]);
+        $body = [
+            'partner_reference_no'  => $partnerReferenceNo,
+            'bank_reference'        => $bankReference,
+            'hold_transaction_date' => $holdTransactionDate,
+            'amount'                => $amount,
+            'account_no'            => $accountNo,
+        ];
 
         $path    = self::BASE . '/release';
         $headers = $this->buildHeaders('POST', $path, $body);

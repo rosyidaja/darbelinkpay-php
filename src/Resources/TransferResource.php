@@ -65,7 +65,7 @@ class TransferResource
             throw new DarbelinkPayException("Unknown transfer type: {$type}");
         }
 
-        $this->requireFields($params, ['partner_reference_no', 'amount', 'beneficiary_account']);
+        $this->requireFields($params, ['partner_reference_no', 'amount', 'beneficiary_account_no']);
 
         $path    = self::BASE . '/' . $type;
         $headers = $this->buildHeaders('POST', $path, $params);
